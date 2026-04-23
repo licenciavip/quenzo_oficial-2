@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Perfil de usuario:
+    // Un usuario solo puede crear, leer, actualizar y borrar su propio
+    // documento de perfil.
+    match /users/{userId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Subcolecciones del usuario (transacciones, categorías, etc.):
+    // Un usuario puede realizar cualquier acción (leer, listar, escribir)
+    // en cualquier documento o subcolección dentro de su propia carpeta de usuario.
+    // Esta regla es segura porque está anidada dentro de /users/{userId}.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

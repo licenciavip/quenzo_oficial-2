@@ -1,0 +1,126 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base */
+    --background: 220 20% 96%; /* Ligeramente más oscuro para diferenciar las tarjetas */
+    --foreground: 220 15% 20%;
+    --border: 220 20% 90%;
+    --ring: 214, 90%, 52%;
+
+    /* Componentes con efecto vidrio */
+    --card-background: 220 20% 99% / 0.85; /* Más claro y más opaco para destacar */
+    --card-foreground: 220 15% 25%;
+    
+    --popover: var(--popover-background);
+    --popover-background: 220 20% 100% / 0.95; /* Más opaco para legibilidad */
+    --popover-foreground: 220 15% 25%;
+    
+    --header-background: 220 20% 98% / 0.6;
+
+    /* Primario y Acentos */
+    --primary: 214, 90%, 52%;
+    --primary-foreground: 0 0% 100%;
+    --primary-translucent: 214 90% 52% / 0.1;
+    
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 10% 30%;
+    
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 220 15% 90%;
+    --accent-foreground: 220 15% 15%;
+
+    /* Semántica de colores */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 0 0% 98%;
+
+    /* Input */
+    --input: 220 20% 92% / 0.8; /* Color de input diferenciado */
+
+    /* Utilidades de diseño */
+    --radius: 1rem;
+    --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 0.03);
+    --shadow-md: 0 6px 12px -2px rgb(0 0 0 / 0.05), 0 3px 7px -3px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 12px 20px -4px rgb(0 0 0 / 0.05), 0 5px 8px -5px rgb(0 0 0 / 0.05);
+    --backdrop-blur: 16px;
+
+    /* Gráficos */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+
+  .dark {
+    /* Base */
+    --background: 220 15% 10%; /* Ligeramente más claro para diferenciar tarjetas */
+    --foreground: 220 10% 85%;
+    --border: 220 10% 20%;
+    --ring: 214, 90%, 58%;
+    
+    /* Componentes con efecto vidrio */
+    --card-background: 220 10% 15% / 0.75; /* Más claro y opaco que el fondo */
+    --card-foreground: 220 10% 90%;
+
+    --popover: var(--popover-background);
+    --popover-background: 220 10% 18% / 0.9; /* Más opaco para legibilidad */
+    --popover-foreground: 220 10% 90%;
+
+    --header-background: 220 15% 10% / 0.6;
+    
+    /* Primario y Acentos */
+    --primary: 214, 90%, 58%;
+    --primary-foreground: 220 10% 10%;
+    --primary-translucent: 214 90% 58% / 0.1;
+    
+    --secondary: 220 10% 15%;
+    --secondary-foreground: 220 10% 90%;
+    
+    --muted: 220 10% 20%; /* Muted más claro para contraste */
+    --muted-foreground: 220 10% 60%;
+    
+    --accent: 220 10% 25%; /* Accent más claro */
+    --accent-foreground: 220 10% 95%;
+
+    /* Semántica de colores */
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 142.1 70.6% 45.3%;
+    --success-foreground: 0 0% 98%;
+
+    /* Input */
+    --input: 220 10% 22% / 0.7; /* Color de input diferenciado */
+
+    /* Utilidades de diseño */
+    --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 6px 12px -2px rgb(0 0 0 / 0.1), 0 3px 7px -3px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 12px 20px -4px rgb(0 0 0 / 0.1), 0 5px 8px -5px rgb(0 0 0 / 0.1);
+
+    /* Gráficos */
+    --chart-1: 220 70% 60%;
+    --chart-2: 160 60% 55%;
+    --chart-3: 40 80% 65%;
+    --chart-4: 280 65% 70%;
+    --chart-5: 340 75% 65%;
+  }
+}
+
+@layer base {
+  html {
+    @apply text-[15px];
+  }
+  * {
+    @apply border-transparent; /* No border by default */
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
